@@ -1,0 +1,54 @@
+name: Publish PMRD compiled releases
+on:
+  push:
+    branches: [main]
+    paths: ['release-version.txt']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.event.repository.private == false && github.repository == 'ddak16/PMRD-Releases'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate and publish binary packages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          v=$(tr -d '\r\n' < release-version.txt)
+          [[ "$v" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          cd payload
+          sha256sum --check SHA256SUMS
+          cd ..
+          if gh release view "v$v" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Release already exists; versions are immutable."
+            exit 1
+          fi
+          gh release create "v$v" "payload/PMRD-v$v.pmrd-update" "payload/PMRD-v$v-Windows.zip" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "PMRD $v" --notes-file release-notes.txt
+      - name: Verify token-free public feed and download
+        shell: bash
+        run: |
+          set -euo pipefail
+          v=$(tr -d '\r\n' < release-version.txt)
+          file="PMRD-v$v.pmrd-update"
+          for i in 1 2 3 4 5; do
+            if curl -fsSL "https://api.github.com/repos/$GITHUB_REPOSITORY/releases/tags/v$v" -o /tmp/pmrd-release.json &&
+               curl -fsSL "https://github.com/$GITHUB_REPOSITORY/releases/download/v$v/$file" -o "/tmp/$file"; then
+              break
+            fi
+            sleep 5
+          done
+          python - "$v" "$file" <<'PY'
+          import hashlib,json,sys
+          v,name=sys.argv[1:]
+          data=json.load(open('/tmp/pmrd-release.json'))
+          asset=next(a for a in data['assets'] if a['name']==name)
+          digest=hashlib.sha256(open('/tmp/'+name,'rb').read()).hexdigest()
+          assert data['tag_name']=='v'+v
+          assert asset['digest']=='sha256:'+digest
+          assert digest==hashlib.sha256(open('payload/'+name,'rb').read()).hexdigest()
+          print('PASS: anonymous release metadata, download, and SHA-256 match.')
+          PY
