@@ -1,7 +1,10 @@
-PMRD 0.2.5 — Single-window imports and token-free releases
+PMRD 0.2.7 — direct Apple Music library import
 
-- Import settings, animated scan progress, cancellation, warnings, full song preview, confirmation, save progress and results remain inside the main application window.
-- Apple Music now verifies which scroll control actually moves the song rows, waits for the rows to settle, and scans overlapping pages. Choose the actual playlist or Songs view and optionally provide the expected track count.
-- Optionally save the scanned songs as a PMRD playlist. Incomplete scans merge instead of deleting earlier playlist membership.
-- Updates use the separate public PMRD-Releases repository without sending a GitHub token. Source code remains private and user music data stays local.
-- Removed updater connection dialogs and unnecessary confirmation popups. Release package and checksum validation and rollback remain in place.
+- Removed screen-based Apple Music scanning. Read the local Library.musicdb metadata file directly, with automatic discovery and a manual file picker.
+- Validate metadata integrity and declared track and playlist counts before importing.
+- Import the whole library and all playlists or select a single playlist. Retain Apple Music's saved playlist entries, order, and repeated songs.
+- When opening a playlist, use Playlist order by default, with position numbers. Other sort options remain available.
+- Reimport a matching named legacy scan playlist to repair its membership/order while preserving existing ratings and reviews.
+- Native resizable window and import pages no longer manipulate Apple Music or PMRD's window geometry.
+- Update, backup, and review flows remain inline. No Apple credentials or downloaded songs are required.
+- Keep personal ratings/reviews synchronized across repeated playlist entries when re-sorting or switching views.
