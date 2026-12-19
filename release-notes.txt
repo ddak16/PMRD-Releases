@@ -1,8 +1,9 @@
-PMRD 0.2.10 — Windows library format compatibility and artwork recovery
+PMRD 0.2.11 — more accurate cover lookup and bounded retries
 
-- Support the newer Windows metadata structure with zero associated section lengths, a bounded opaque type-10 section, and a validated terminal type-17 LPma padding block. Validate the whole checksum, record counts, and section boundaries before accepting the library.
-- Read compact 52-byte playlist membership records (subtype DA) alongside the older ipfa records, preserving source order and repeated entries. Resolve newer artist records.
-- Tested the format against the reported library locally without sending any personal library contents to GitHub. Automated Windows tests use only invented fixture data and existing external sample libraries.
-- Detect Deezer quota/busy responses and HTTP provider failures independently, honor retry delays, use the other available provider, defer temporary failures and resume automatically while PMRD remains open.
-- Do not stop at three failed albums. Keep existing saved covers and skip permanent unmatched albums until a manual retry. Distinguish local saving failures from provider outages.
-- Include the PMRD version in import format diagnostics. Preserve ratings, reviews, local backups and the token-free updater.
+- Validate Deezer candidates using full release details: artist, title, release year, format and known track titles. Never choose between equally plausible conflicting covers.
+- Search both album and track catalogs for EPs, singles and editions; handle common edition suffixes without stripping meaningful subtitles.
+- Prefer the most common known song release year instead of whichever track was imported first. Filter MusicBrainz fallback by release year and format.
+- Cap automatic retry attempts at two per album per session or explicit retry. Pause when providers are unavailable, honor retry-after, and show unmatched/deferred counts when the pass finishes.
+- Use Cover… > Find / replace online cover in song or album details to recheck an existing image. Only replace on successful matching; preserve the previous image if a provider fails or if it changed during the request.
+- Use Cover… > Separate [year] release on a song when two genuine releases share an album name; a backup is made, track IDs, personal ratings and playlist order are retained, and future imports respect the separated release. No automatic split by track year (deluxe releases sometimes contain songs from different years).
+- Artwork catalog searches use album and artist names and up to two representative song titles; existing locally cached art is preserved.
