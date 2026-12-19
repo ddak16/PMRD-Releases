@@ -1,7 +1,8 @@
-PMRD 0.2.9 — Apple Music end-of-library compatibility
+PMRD 0.2.10 — Windows library format compatibility and artwork recovery
 
-- Address the specific import failure after all declared track and playlist records have been read (217 bytes of unrecognized trailing metadata).
-- Accept only a small opaque trailer outside core record sections when the entire payload checksum and both declared record counts match and no known metadata-record signatures are present in the trailer.
-- Report the ignored trailing byte count in the import review. Incomplete playlist membership remains merge-only; no changes are made until the user confirms the import.
-- Regression tests cover the reported trailer shape, malformed core records, suspicious embedded record signatures, oversized tails and mismatched track counts.
-- Preserve automatic artwork, local ratings and reviews, and the token-free update feed.
+- Support the newer Windows metadata structure with zero associated section lengths, a bounded opaque type-10 section, and a validated terminal type-17 LPma padding block. Validate the whole checksum, record counts, and section boundaries before accepting the library.
+- Read compact 52-byte playlist membership records (subtype DA) alongside the older ipfa records, preserving source order and repeated entries. Resolve newer artist records.
+- Tested the format against the reported library locally without sending any personal library contents to GitHub. Automated Windows tests use only invented fixture data and existing external sample libraries.
+- Detect Deezer quota/busy responses and HTTP provider failures independently, honor retry delays, use the other available provider, defer temporary failures and resume automatically while PMRD remains open.
+- Do not stop at three failed albums. Keep existing saved covers and skip permanent unmatched albums until a manual retry. Distinguish local saving failures from provider outages.
+- Include the PMRD version in import format diagnostics. Preserve ratings, reviews, local backups and the token-free updater.
