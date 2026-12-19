@@ -1,8 +1,11 @@
-PMRD 0.3.5 — Responsiveness hotfix
+PMRD 0.4.1 — Native WPF presentation migration
 
-- Removes the expensive full-window artwork background compositor, repeated parent/control-tree repainting, and whole-page slide animation introduced in recent versions.
-- Native pages are built off-screen, then mounted in their final bounds. The only page transition is a short, lightweight heading/selection change; all content stays interactive and stationary.
-- Restores standard native list/selector painting; opaque layout containers eliminate recursive transparent-background drawing on 4K displays.
-- Artwork thumbnails are decoded in small background batches, with bounded caching and updates limited to visible artwork cells. Ratings, playlist order, local artwork, and reviews are unchanged.
-- Retains monochrome colors, white favorite stars, the custom record mark, rating glow/slider colors, and the 5.0 ranking split.
-- Adds populated-library navigation and 4K-equivalent offscreen draw timing gates to the Windows release tests. Full-window ambient artwork and cinematic transitions are deferred until a safer presentation layer is available.
+The existing local SQLite database, artwork, ratings, reviews, playlist order, importers, and token-free release protocol remain unchanged.
+
+- Rebuilds the desktop interface with native WPF controls and retained-mode composition, keeping the monochrome navigation and review layout.
+- Restores smooth, bounded page fades and movement using WPF animation clocks and RenderTransform.
+- Restores full-content artwork ambience with asynchronously decoded, pre-diffused low-resolution artwork and a bounded crossfade; separate motion and ambient toggles.
+- Uses virtualized, recycled table rows and asynchronous artwork thumbnails, and preserves the existing rating colors, white favorites, playlist/artist ordering and independent album ratings.
+- Preserves Apple Music import/preview, other import methods, artwork tools, update/version browser, backup/restore and CSV export.
+- Keeps the existing installed 0.3.5 version available through Settings or version recovery. No database migration or re-import is required.
+- Pins review saving within the visible editor, adds consistent charcoal scrollbars and search hints, and verifies a full 3840 × 2160 WPF offscreen render.
