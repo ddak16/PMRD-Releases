@@ -1,9 +1,8 @@
-PMRD 0.2.12 — Apple Music artwork recovery and import cleanup
+PMRD 0.2.13 — exact Apple release recovery and artwork folder
 
-- Prefer artwork already associated with Apple Music songs: read its artwork.sqlite index and cached images using persistent track IDs; verify the source song and use the most common release year. Read-only access, with no Apple login or screen scanning.
-- Use Apple's exact indexed CDN URLs and public album catalog IDs for missing cached images, then existing independent Deezer and MusicBrainz fallbacks. Local images do not depend on any web service.
-- Find missing covers now makes one finite pass, never starts a repeating deferred loop. A local report lists unresolved releases and provider results; existing artwork is retained.
-- Refresh Apple covers uses direct Apple cache/URL matches to repair existing online artwork, without overwriting manually selected or embedded local covers.
-- Fix the Cover menu's WinForms lifecycle (disposing ContextMenuStrip from its Closed event caused the app to crash). UI regression tests now open and close the menu repeatedly and navigate while it is open.
-- Consolidate alternative import methods behind one More methods button; Apple Music and artwork tools stay on the main import page.
-- Preserve local database, ratings, reviews, playlist order, backups and token-free updater.
+- Recover artwork for older or empty PMRD album records even when there is no persistent Apple song ID or release year. Look up the exact album title and album artist in the locally synced Apple Music metadata, then retrieve its existing cache image, indexed URL, or exact public catalog ID.
+- Keep remastered, deluxe, anniversary and regular editions distinct. Use performing-artist evidence for legacy Various Artists soundtracks. Refuse ambiguous same-name releases rather than guessing.
+- Fill unknown album years only when a verified Apple artwork match provides the year; preserve existing years, ratings, reviews, playlist order and artwork.
+- Open artwork folder creates browseable JPEG copies of saved covers in LocalAppData\PMRD\Artwork and opens Explorer. The authoritative artwork remains in PMRD.sqlite and is included in backups. Existing copies are refreshed on demand.
+- Reports now distinguish missing cached images, exact album metadata matches, catalog IDs and actual provider failures; include the PMRD song count and unknown year.
+- Regression tests cover zero-year album records without source IDs, different editions, compilation matching, correct release selection, JPEG export and local artwork-cache retrieval.
