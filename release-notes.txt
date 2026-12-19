@@ -1,10 +1,8 @@
-PMRD 0.3.4 — Monochrome and ambient visuals
+PMRD 0.3.5 — Responsiveness hotfix
 
-- Monochrome interface and centered custom record mark. Favorite indicators are white or gray; rating colors and album artwork remain expressive.
-- One full-content, multi-color diffused cover backdrop with live color interpolation. The overview, selected-music details, and song-list rows share the same field instead of separate colored cards.
-- Glowing score glyphs, a white slider thumb, and a revised continuous rating palette: deep red, red, orange, yellow, warm neutral, cyan, blue, violet, purple, pink.
-- Genuine live page entrance motion in a stable clipping viewport. New controls are prepared before replacing the old page; no screenshot transitions or WM_SETREDRAW flashes. Reduced motion remains available.
-- Dashboard high/low division is now 5.0 (5.0–10.0 and 0.0–4.9), with unrated songs and albums excluded.
-- Preserved the existing local music library, reviews, artwork, playlists, backups, display scaling and updater.
-
-Polish verification: large rating digits now use glyph-level positioning with a rendered-pixel test, and selection boxes use monochrome closed-face rendering.
+- Removes the expensive full-window artwork background compositor, repeated parent/control-tree repainting, and whole-page slide animation introduced in recent versions.
+- Native pages are built off-screen, then mounted in their final bounds. The only page transition is a short, lightweight heading/selection change; all content stays interactive and stationary.
+- Restores standard native list/selector painting; opaque layout containers eliminate recursive transparent-background drawing on 4K displays.
+- Artwork thumbnails are decoded in small background batches, with bounded caching and updates limited to visible artwork cells. Ratings, playlist order, local artwork, and reviews are unchanged.
+- Retains monochrome colors, white favorite stars, the custom record mark, rating glow/slider colors, and the 5.0 ranking split.
+- Adds populated-library navigation and 4K-equivalent offscreen draw timing gates to the Windows release tests. Full-window ambient artwork and cinematic transitions are deferred until a safer presentation layer is available.
