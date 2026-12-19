@@ -1,9 +1,9 @@
-PMRD 0.2.11 — more accurate cover lookup and bounded retries
+PMRD 0.2.12 — Apple Music artwork recovery and import cleanup
 
-- Validate Deezer candidates using full release details: artist, title, release year, format and known track titles. Never choose between equally plausible conflicting covers.
-- Search both album and track catalogs for EPs, singles and editions; handle common edition suffixes without stripping meaningful subtitles.
-- Prefer the most common known song release year instead of whichever track was imported first. Filter MusicBrainz fallback by release year and format.
-- Cap automatic retry attempts at two per album per session or explicit retry. Pause when providers are unavailable, honor retry-after, and show unmatched/deferred counts when the pass finishes.
-- Use Cover… > Find / replace online cover in song or album details to recheck an existing image. Only replace on successful matching; preserve the previous image if a provider fails or if it changed during the request.
-- Use Cover… > Separate [year] release on a song when two genuine releases share an album name; a backup is made, track IDs, personal ratings and playlist order are retained, and future imports respect the separated release. No automatic split by track year (deluxe releases sometimes contain songs from different years).
-- Artwork catalog searches use album and artist names and up to two representative song titles; existing locally cached art is preserved.
+- Prefer artwork already associated with Apple Music songs: read its artwork.sqlite index and cached images using persistent track IDs; verify the source song and use the most common release year. Read-only access, with no Apple login or screen scanning.
+- Use Apple's exact indexed CDN URLs and public album catalog IDs for missing cached images, then existing independent Deezer and MusicBrainz fallbacks. Local images do not depend on any web service.
+- Find missing covers now makes one finite pass, never starts a repeating deferred loop. A local report lists unresolved releases and provider results; existing artwork is retained.
+- Refresh Apple covers uses direct Apple cache/URL matches to repair existing online artwork, without overwriting manually selected or embedded local covers.
+- Fix the Cover menu's WinForms lifecycle (disposing ContextMenuStrip from its Closed event caused the app to crash). UI regression tests now open and close the menu repeatedly and navigate while it is open.
+- Consolidate alternative import methods behind one More methods button; Apple Music and artwork tools stay on the main import page.
+- Preserve local database, ratings, reviews, playlist order, backups and token-free updater.
