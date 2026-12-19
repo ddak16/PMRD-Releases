@@ -1,8 +1,10 @@
-PMRD 0.3.2 — Responsive music-inspired visuals
+PMRD 0.3.4 — Monochrome and ambient visuals
 
-- Replaced screenshot crossfades with prebuilt live pages and an atomic native layout swap. Header and navigation motion no longer display old-page ghosts or obstruct clicks.
-- Added subtle animated navigation selection, button press ripples and artwork-inspired ambient gradients. Cover colors are sampled locally and transition as you select music.
-- Ratings now change color continuously: deep red, orange, cream, teal, blue and pink across 0–10. Both slider and rating text follow the score; low-score text is brightened for readability.
-- Favorite stars appear beside song and album thumbnails, immediately reflecting the favorite control. The star area is also clickable.
-- Replaced recently added albums with clickable highest- and lowest-rated lists, with song/album switches. High ratings are 7.0–10.0, low ratings 0.0–6.9; unrated items are excluded.
-- Kept the local database, Apple Music import, artwork, saved reviews, playlist order, display scaling and updater intact.
+- Monochrome interface and centered custom record mark. Favorite indicators are white or gray; rating colors and album artwork remain expressive.
+- One full-content, multi-color diffused cover backdrop with live color interpolation. The overview, selected-music details, and song-list rows share the same field instead of separate colored cards.
+- Glowing score glyphs, a white slider thumb, and a revised continuous rating palette: deep red, red, orange, yellow, warm neutral, cyan, blue, violet, purple, pink.
+- Genuine live page entrance motion in a stable clipping viewport. New controls are prepared before replacing the old page; no screenshot transitions or WM_SETREDRAW flashes. Reduced motion remains available.
+- Dashboard high/low division is now 5.0 (5.0–10.0 and 0.0–4.9), with unrated songs and albums excluded.
+- Preserved the existing local music library, reviews, artwork, playlists, backups, display scaling and updater.
+
+Polish verification: large rating digits now use glyph-level positioning with a rendered-pixel test, and selection boxes use monochrome closed-face rendering.
