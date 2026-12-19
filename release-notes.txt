@@ -1,10 +1,7 @@
-PMRD 0.2.7 — direct Apple Music library import
+PMRD 0.2.8 — Apple Music compatibility and automatic album covers
 
-- Removed screen-based Apple Music scanning. Read the local Library.musicdb metadata file directly, with automatic discovery and a manual file picker.
-- Validate metadata integrity and declared track and playlist counts before importing.
-- Import the whole library and all playlists or select a single playlist. Retain Apple Music's saved playlist entries, order, and repeated songs.
-- When opening a playlist, use Playlist order by default, with position numbers. Other sort options remain available.
-- Reimport a matching named legacy scan playlist to repair its membership/order while preserving existing ratings and reviews.
-- Native resizable window and import pages no longer manipulate Apple Music or PMRD's window geometry.
-- Update, backup, and review flows remain inline. No Apple credentials or downloaded songs are required.
-- Keep personal ratings/reviews synchronized across repeated playlist entries when re-sorting or switching views.
+- Read Apple Music metadata using declared section boundaries. Safely bypass unsupported non-song sections instead of assuming every byte is a track or playlist record.
+- Continue verifying the entire decoded payload, track and playlist counts, and playlist membership/order. If a core section is unsupported, report its structural diagnostics without changing existing data.
+- Copy import errors directly from the inline import screen.
+- Automatically look for missing covers after import and when opening PMRD. Match album and artist via Deezer, with MusicBrainz / Cover Art Archive as fallback. No cover URL, email, login, token or extra window needed.
+- Keep artwork lookup in the background with inline status, pause, retry and an automatic lookup setting. Existing covers, reviews and ratings remain untouched. Only album and artist names are sent to public catalog services for cover searches.
