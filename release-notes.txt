@@ -1,7 +1,7 @@
-PMRD 0.2.8 — Apple Music compatibility and automatic album covers
+PMRD 0.2.9 — Apple Music end-of-library compatibility
 
-- Read Apple Music metadata using declared section boundaries. Safely bypass unsupported non-song sections instead of assuming every byte is a track or playlist record.
-- Continue verifying the entire decoded payload, track and playlist counts, and playlist membership/order. If a core section is unsupported, report its structural diagnostics without changing existing data.
-- Copy import errors directly from the inline import screen.
-- Automatically look for missing covers after import and when opening PMRD. Match album and artist via Deezer, with MusicBrainz / Cover Art Archive as fallback. No cover URL, email, login, token or extra window needed.
-- Keep artwork lookup in the background with inline status, pause, retry and an automatic lookup setting. Existing covers, reviews and ratings remain untouched. Only album and artist names are sent to public catalog services for cover searches.
+- Address the specific import failure after all declared track and playlist records have been read (217 bytes of unrecognized trailing metadata).
+- Accept only a small opaque trailer outside core record sections when the entire payload checksum and both declared record counts match and no known metadata-record signatures are present in the trailer.
+- Report the ignored trailing byte count in the import review. Incomplete playlist membership remains merge-only; no changes are made until the user confirms the import.
+- Regression tests cover the reported trailer shape, malformed core records, suspicious embedded record signatures, oversized tails and mismatched track counts.
+- Preserve automatic artwork, local ratings and reviews, and the token-free update feed.
