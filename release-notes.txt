@@ -1,11 +1,7 @@
-PMRD 0.4.1 — Native WPF presentation migration
+PMRD 0.5.0 — Personal rankings and living artwork
 
-The existing local SQLite database, artwork, ratings, reviews, playlist order, importers, and token-free release protocol remain unchanged.
-
-- Rebuilds the desktop interface with native WPF controls and retained-mode composition, keeping the monochrome navigation and review layout.
-- Restores smooth, bounded page fades and movement using WPF animation clocks and RenderTransform.
-- Restores full-content artwork ambience with asynchronously decoded, pre-diffused low-resolution artwork and a bounded crossfade; separate motion and ambient toggles.
-- Uses virtualized, recycled table rows and asynchronous artwork thumbnails, and preserves the existing rating colors, white favorites, playlist/artist ordering and independent album ratings.
-- Preserves Apple Music import/preview, other import methods, artwork tools, update/version browser, backup/restore and CSV export.
-- Keeps the existing installed 0.3.5 version available through Settings or version recovery. No database migration or re-import is required.
-- Pins review saving within the visible editor, adds consistent charcoal scrollbars and search hints, and verifies a full 3840 × 2160 WPF offscreen render.
+- Choose your own definitive Top and Least favorite songs, with independent ordered lists, saved locally. Set the list size from 10 to 100 in Settings; changing the visible size never removes previously ranked songs.
+- Your personal #1 favorite supplies the Overview artwork and background. Ranking positions appear alongside song ratings.
+- Artist filtering now lives in Songs and the Review queue, with chronological album ordering and local Apple Music track/disc metadata repair. Unknown track positions appear last rather than pretending to be album order.
+- Full-content softly diffused album artwork slowly drifts and blends through WPF composition, with separate motion and ambient controls. Larger review artwork, art-colored edge diffusion and stronger score glow.
+- Existing importers, playlists, database, covers, reviews, favorites and updater remain intact. Ranking storage is additive and included in local database backups.
