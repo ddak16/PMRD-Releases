@@ -1,7 +1,6 @@
-PMRD 0.7.0 — Composited motion and frosted glass
+PMRD 0.7.1 — Seamless album color transitions and podium polish
 
-- Replaces the continuously uploaded live fluid bitmap with pre-rendered, seamless animation sequences and native WPF compositor crossfades. Cancels obsolete album animation builds during rapid selection; motion can still be disabled.
-- New Blurred album artwork background uses a heavily diffused version of the actual artwork, soft ripples and moving color lighting. Flowing colors remains available.
-- New Frosted glass surfaces use a synchronized, separately blurred artwork layer clipped behind the navigation, tables and cards, with subtle highlights and borders. Clear glass (0.6.0) and Classic (0.5.0) remain selectable.
-- Distinct smoothly repeating rank effects: gold sweep, silver orbit, bronze ember, and individual styles for the rest of the top ten. Bottom podium effects are separate. Lower ranks retain readable colored text without animating potentially hundreds of rows.
-- Existing artwork, review, rating, ranking, playlist and update data are preserved.
+- Top #1, #2 and #3 now use the smooth rotating gradient effect from #4, with distinct gold, silver-blue and bronze colors.
+- Album changes blend the entire backdrop, including frosted surfaces, over 680 ms. The exact outgoing composite is retained until the next scene is ready; interruption of a fade continues smoothly from the currently displayed colors.
+- Continues to use cached small textures and native opacity clocks rather than per-frame bitmap processing. Clear glass and blurred artwork are supported; reduced motion still switches directly.
+- No library, artwork, playlist, review, rating or ranking data changes.
