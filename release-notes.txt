@@ -1,8 +1,7 @@
-PMRD 0.6.0 — Living Glass
+PMRD 0.7.0 — Composited motion and frosted glass
 
-- New Living Glass visual preset: a full-client-area, continuously evolving fluid field from the selected cover's lightly diffused texture and distinct color palette. Transparent navigation, tables, inputs and review surfaces.
-- The Classic (0.5.0) appearance is retained in Settings → Appearance. Motion and album ambience can still be turned off independently.
-- Animated artwork-edge diffusion follows the actual square cover, with flowing edge highlights. Rating glyphs have reserved space for their glow.
-- Song and album column headers now sort independently, toggle direction, and show an up/down arrow. Other visible sortable headers are supported; dropdown sorting clears header arrows.
-- Personal ranking badges are inline with song titles; empty badges collapse. Top positions have color-coded, animated metallic text, led by a gold #1.
-- Existing database, artwork, playlists, ratings, reviews, ranking data and token-free updater are preserved.
+- Replaces the continuously uploaded live fluid bitmap with pre-rendered, seamless animation sequences and native WPF compositor crossfades. Cancels obsolete album animation builds during rapid selection; motion can still be disabled.
+- New Blurred album artwork background uses a heavily diffused version of the actual artwork, soft ripples and moving color lighting. Flowing colors remains available.
+- New Frosted glass surfaces use a synchronized, separately blurred artwork layer clipped behind the navigation, tables and cards, with subtle highlights and borders. Clear glass (0.6.0) and Classic (0.5.0) remain selectable.
+- Distinct smoothly repeating rank effects: gold sweep, silver orbit, bronze ember, and individual styles for the rest of the top ten. Bottom podium effects are separate. Lower ranks retain readable colored text without animating potentially hundreds of rows.
+- Existing artwork, review, rating, ranking, playlist and update data are preserved.
