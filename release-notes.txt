@@ -1,11 +1,8 @@
-PMRD 0.3.0 — Native desktop visual overhaul
+PMRD 0.3.2 — Responsive music-inspired visuals
 
-- Graphite and lavender interface with rounded controls, refreshed typography, and softer selection colors.
-- Automatic resolution-aware UI scaling (including 4K) plus Settings > Appearance manual sizing and reduced-motion controls.
-- Animated page transitions, hover feedback, and rating slider movement.
-- Larger song and album review editor with a 0.0–10.0 rating slider, exact tenth-step keyboard controls, and clear unrated state.
-- Artist sorting groups artists alphabetically, albums by release year, then tracks by disc and track number. Selecting a playlist enables its actual saved order; the option is hidden for the entire library.
-- Review queue Save & next and Skip, with larger writing space.
-- Temporary footer messages clear after 20 seconds.
-- Existing library data, artwork, ratings, schema, and the token-free updater are preserved. Apple Music disc numbers are now retained for accurate album sorting; older imports get a read-only local disc-position index without a re-import.
-- Additional compact-window layout tuning keeps review actions visible; refreshed dark dropdowns, cover crossfade, and 200% layout verification.
+- Replaced screenshot crossfades with prebuilt live pages and an atomic native layout swap. Header and navigation motion no longer display old-page ghosts or obstruct clicks.
+- Added subtle animated navigation selection, button press ripples and artwork-inspired ambient gradients. Cover colors are sampled locally and transition as you select music.
+- Ratings now change color continuously: deep red, orange, cream, teal, blue and pink across 0–10. Both slider and rating text follow the score; low-score text is brightened for readability.
+- Favorite stars appear beside song and album thumbnails, immediately reflecting the favorite control. The star area is also clickable.
+- Replaced recently added albums with clickable highest- and lowest-rated lists, with song/album switches. High ratings are 7.0–10.0, low ratings 0.0–6.9; unrated items are excluded.
+- Kept the local database, Apple Music import, artwork, saved reviews, playlist order, display scaling and updater intact.
