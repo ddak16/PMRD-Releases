@@ -1,6 +1,6 @@
-PMRD 0.7.1 — Seamless album color transitions and podium polish
+PMRD 0.7.2 — Podium and artwork halo polish
 
-- Top #1, #2 and #3 now use the smooth rotating gradient effect from #4, with distinct gold, silver-blue and bronze colors.
-- Album changes blend the entire backdrop, including frosted surfaces, over 680 ms. The exact outgoing composite is retained until the next scene is ready; interruption of a fade continues smoothly from the currently displayed colors.
-- Continues to use cached small textures and native opacity clocks rather than per-frame bitmap processing. Clear glass and blurred artwork are supported; reduced motion still switches directly.
-- No library, artwork, playlist, review, rating or ranking data changes.
+- Restore the distinct gold sweep for #1 and silver aurora for #2. Only #3 adopts #4's rotating-gradient style, in bronze.
+- Album-cover edge glow now crossfades with the background and frosted glass using the same native 680 ms animation. The outgoing glow stays visible during scene preparation, and the new glow starts transparent when the backdrop starts changing.
+- Same-album song selection keeps the existing halo without clearing its animation. Interrupted fades preserve the current small halo composite.
+- No library or rating data changes.
