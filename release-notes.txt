@@ -1,8 +1,11 @@
-PMRD 0.2.13 — exact Apple release recovery and artwork folder
+PMRD 0.3.0 — Native desktop visual overhaul
 
-- Recover artwork for older or empty PMRD album records even when there is no persistent Apple song ID or release year. Look up the exact album title and album artist in the locally synced Apple Music metadata, then retrieve its existing cache image, indexed URL, or exact public catalog ID.
-- Keep remastered, deluxe, anniversary and regular editions distinct. Use performing-artist evidence for legacy Various Artists soundtracks. Refuse ambiguous same-name releases rather than guessing.
-- Fill unknown album years only when a verified Apple artwork match provides the year; preserve existing years, ratings, reviews, playlist order and artwork.
-- Open artwork folder creates browseable JPEG copies of saved covers in LocalAppData\PMRD\Artwork and opens Explorer. The authoritative artwork remains in PMRD.sqlite and is included in backups. Existing copies are refreshed on demand.
-- Reports now distinguish missing cached images, exact album metadata matches, catalog IDs and actual provider failures; include the PMRD song count and unknown year.
-- Regression tests cover zero-year album records without source IDs, different editions, compilation matching, correct release selection, JPEG export and local artwork-cache retrieval.
+- Graphite and lavender interface with rounded controls, refreshed typography, and softer selection colors.
+- Automatic resolution-aware UI scaling (including 4K) plus Settings > Appearance manual sizing and reduced-motion controls.
+- Animated page transitions, hover feedback, and rating slider movement.
+- Larger song and album review editor with a 0.0–10.0 rating slider, exact tenth-step keyboard controls, and clear unrated state.
+- Artist sorting groups artists alphabetically, albums by release year, then tracks by disc and track number. Selecting a playlist enables its actual saved order; the option is hidden for the entire library.
+- Review queue Save & next and Skip, with larger writing space.
+- Temporary footer messages clear after 20 seconds.
+- Existing library data, artwork, ratings, schema, and the token-free updater are preserved. Apple Music disc numbers are now retained for accurate album sorting; older imports get a read-only local disc-position index without a re-import.
+- Additional compact-window layout tuning keeps review actions visible; refreshed dark dropdowns, cover crossfade, and 200% layout verification.
