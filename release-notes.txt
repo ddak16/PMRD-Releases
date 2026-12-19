@@ -1,7 +1,8 @@
-PMRD 0.5.0 — Personal rankings and living artwork
+PMRD 0.6.0 — Living Glass
 
-- Choose your own definitive Top and Least favorite songs, with independent ordered lists, saved locally. Set the list size from 10 to 100 in Settings; changing the visible size never removes previously ranked songs.
-- Your personal #1 favorite supplies the Overview artwork and background. Ranking positions appear alongside song ratings.
-- Artist filtering now lives in Songs and the Review queue, with chronological album ordering and local Apple Music track/disc metadata repair. Unknown track positions appear last rather than pretending to be album order.
-- Full-content softly diffused album artwork slowly drifts and blends through WPF composition, with separate motion and ambient controls. Larger review artwork, art-colored edge diffusion and stronger score glow.
-- Existing importers, playlists, database, covers, reviews, favorites and updater remain intact. Ranking storage is additive and included in local database backups.
+- New Living Glass visual preset: a full-client-area, continuously evolving fluid field from the selected cover's lightly diffused texture and distinct color palette. Transparent navigation, tables, inputs and review surfaces.
+- The Classic (0.5.0) appearance is retained in Settings → Appearance. Motion and album ambience can still be turned off independently.
+- Animated artwork-edge diffusion follows the actual square cover, with flowing edge highlights. Rating glyphs have reserved space for their glow.
+- Song and album column headers now sort independently, toggle direction, and show an up/down arrow. Other visible sortable headers are supported; dropdown sorting clears header arrows.
+- Personal ranking badges are inline with song titles; empty badges collapse. Top positions have color-coded, animated metallic text, led by a gold #1.
+- Existing database, artwork, playlists, ratings, reviews, ranking data and token-free updater are preserved.
